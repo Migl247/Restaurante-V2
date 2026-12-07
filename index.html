@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Restaurante da Família | Gastronomia Caseira em Sorocaba</title>
+    <meta name="description" content="Comida caseira feita com amor e carinho em Brigadeiro Tobias, Sorocaba. Prato Feito e Self Service de R$ 20 a R$ 40. Peça pelo WhatsApp!">
+    
+    <!-- Google Fonts: Tipografia Editorial Sofisticada + Moderna -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Configuração Customizada da Paleta (Tons de Verde Escuro & Laranja) -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Fraunces"', 'serif'],
+                        brand: ['"Fredoka"', 'sans-serif'],
+                    },
+                    colors: {
+                        floresta: {
+                            50:  '#f2f7f4',
+                            100: '#dfece5',
+                            200: '#bfd9cc',
+                            300: '#92beaa',
+                            400: '#629d83',
+                            500: '#418066',
+                            600: '#2f6650',
+                            700: '#255241',
+                            800: '#194331', // Verde principal do logotipo
+                            900: '#123124', // Verde musgo profundo
+                            950: '#091c14', // Verde quase preto para contrastes elegantes
+                        },
+                        terracota: {
+                            50:  '#fff7f2',
+                            100: '#ffede1',
+                            200: '#ffd7be',
+                            300: '#ffb88f',
+                            400: '#ff8d52',
+                            500: '#e86a24', // Laranja principal do logotipo
+                            600: '#d15214', // Laranja queimado (hover)
+                            700: '#ad3d10', // Laranja cobre escuro
+                            800: '#8a3113',
+                            900: '#702a13',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-floresta-50 text-floresta-950 antialiased selection:bg-terracota-500 selection:text-white">
+
+    <!-- Barra de Navegação Superior Compacta, Horizontal e Centralizada -->
+    <header class="sticky top-0 z-50 bg-floresta-950/95 backdrop-blur-md border-b border-floresta-800/80 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 h-14 flex flex-wrap items-center justify-center gap-x-8 gap-y-1">
+            <a href="#inicio" class="inline-flex items-center gap-2.5 group">
+                <svg class="w-6 h-6 transition-transform duration-300 group-hover:scale-105" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <defs>
+                        <mask id="cutlery-mask">
+                            <rect width="120" height="110" fill="white"/>
+                            <g transform="translate(60, 56) rotate(-45)">
+                                <path d="M-3 -38 C3 -38 7 -22 7 -4 L3 2 L3 42 C3 44 -3 44 -3 42 Z" fill="black"/>
+                            </g>
+                            <g transform="translate(60, 56) rotate(45)">
+                                <rect x="-8" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                <rect x="-3.5" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                <rect x="1" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                <rect x="5.5" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                <path d="M-8 -21 L8 -21 L8 -16 C8 -11 3 -9 3 -6 L3 42 C3 44 -3 44 -3 42 L-3 -6 C-3 -9 -8 -11 -8 -16 Z" fill="black"/>
+                            </g>
+                        </mask>
+                    </defs>
+                    <path d="M60 102 C60 102 8 69 8 34 C8 16 22 4 38 4 C48 4 56 10 60 18 C64 10 72 4 82 4 C98 4 112 16 112 34 C112 69 60 102 60 102 Z" fill="#E86A24" mask="url(#cutlery-mask)"/>
+                </svg>
+                <span class="font-brand text-white text-sm sm:text-base tracking-wider font-bold">
+                    RESTAURANTE DA <span class="text-terracota-500">FAMÍLIA</span>
+                </span>
+            </a>
+
+            <nav aria-label="Menu principal" class="flex items-center gap-5 sm:gap-7">
+                <a href="#inicio" class="text-xs sm:text-sm font-medium text-floresta-200 hover:text-terracota-400 transition-colors">Início</a>
+                <a href="#cardapio" class="text-xs sm:text-sm font-medium text-floresta-200 hover:text-terracota-400 transition-colors">Cardápio</a>
+                <a href="#avaliacoes" class="text-xs sm:text-sm font-medium text-floresta-200 hover:text-terracota-400 transition-colors">Avaliações</a>
+                <a href="#localizacao" class="text-xs sm:text-sm font-medium text-floresta-200 hover:text-terracota-400 transition-colors">Localização</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="relative overflow-hidden bg-gradient-to-br from-floresta-950 via-floresta-900 to-floresta-800 text-white pt-14 pb-20 lg:pt-20 lg:pb-24">
+        <!-- Detalhe sutil de brilho laranja no fundo -->
+        <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-terracota-600/10 blur-3xl"></div>
+        <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-floresta-600/15 blur-3xl"></div>
+
+        <div class="max-w-5xl mx-auto px-6 relative z-10">
+            <!-- Bloco Horizontal Centralizado do Título e Subtítulo de Avaliação -->
+            <div class="text-center max-w-4xl mx-auto mb-12 lg:mb-16">
+                <span class="inline-block text-terracota-400 font-semibold text-xs uppercase tracking-[0.2em] mb-3">
+                    Brigadeiro Tobias • Sorocaba – SP
+                </span>
+                <h1 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold leading-tight tracking-tight text-white mb-5">
+                    Aquele tempero caseiro que abraça, feito com amor todos os dias.
+                </h1>
+                <div class="inline-flex items-center gap-2.5 bg-floresta-950/60 border border-floresta-700/80 px-5 py-2 rounded-full shadow-inner">
+                    <span class="text-terracota-400 tracking-widest text-sm" aria-hidden="true">★★★★★</span>
+                    <span class="text-sm text-floresta-100">
+                        <strong class="text-white font-bold">4,6/5</strong> (73 avaliações reais no Google)
+                    </span>
+                </div>
+            </div>
+
+            <!-- Grid Equilibrado: Texto Espaçado + Foto Real Compacta -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center max-w-4xl mx-auto">
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <p class="text-base sm:text-lg text-floresta-100/90 leading-relaxed mb-8">
+                        Almoço completo, farto e preparado na hora. Escolha entre nosso tradicional <span class="text-terracota-300 font-semibold">Prato Feito</span> ou sirva-se à vontade no <span class="text-terracota-300 font-semibold">Self Service</span> com faixa de preço entre <span class="text-white font-bold underline decoration-terracota-500 decoration-2 underline-offset-4">R$ 20 e R$ 40</span>.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-8">
+                        <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20ver%20o%20card%C3%A1pio%20de%20hoje%20e%20fazer%20meu%20pedido." target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-gradient-to-r from-terracota-500 to-terracota-600 hover:from-terracota-600 hover:to-terracota-700 text-white font-bold px-8 py-4 rounded-full shadow-lg shadow-terracota-950/50 transition-all duration-300 hover:-translate-y-0.5">
+                            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.988L2 22l5.203-1.365a9.927 9.927 0 0 0 4.828 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.434 1.325-1.984 1.408-.506.076-1.146.108-1.85-.115-.427-.136-.974-.318-1.675-.621-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.593-1.198-3.039 0-1.446.758-2.157 1.027-2.451.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.833 2.034.906 2.181.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.637 2.037 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg>
+                            <span>Pedir pelo WhatsApp</span>
+                        </a>
+                        <a href="#cardapio" class="w-full sm:w-auto inline-flex items-center justify-center border border-floresta-600 hover:border-terracota-400 bg-floresta-900/50 hover:bg-floresta-800 text-floresta-100 font-semibold px-7 py-4 rounded-full transition-all">
+                            Ver Opções
+                        </a>
+                    </div>
+
+                    <div class="flex flex-wrap items-center justify-center lg:justify-start gap-6 text-xs sm:text-sm text-floresta-200">
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-terracota-500"></span>
+                            Comida fresquinha na hora
+                        </span>
+                        <span class="inline-flex items-center gap-2">
+                            <span class="w-2 h-2 rounded-full bg-terracota-500"></span>
+                            Salão, retirada ou entrega
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Foto Real Compacta com Moldura Elegante -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="bg-floresta-900/90 border border-floresta-700/80 p-3 rounded-2xl shadow-2xl max-w-[290px] w-full">
+                        <div class="overflow-hidden rounded-xl h-52">
+                            <img src="./img/1.webp" alt="Marmita farta com carne assada, linguiça e legumes frescos" class="w-full h-full object-cover hover:scale-105 transition-transform duration-500">
+                        </div>
+                        <div class="pt-3 px-1.5 flex items-center justify-between text-xs">
+                            <span class="font-bold text-terracota-400 text-sm">R$ 20 – R$ 40</span>
+                            <span class="text-floresta-200 font-medium">Seg a Sáb • a partir das 8h</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Cardápio / Serviços -->
+    <section id="cardapio" class="py-20 lg:py-24 bg-floresta-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-terracota-100 text-terracota-700 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                    Nosso Cardápio
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-floresta-900 mb-4">
+                    Feito na hora com sabor de casa
+                </h2>
+                <p class="text-floresta-700 text-base sm:text-lg">
+                    Refeições completas preparadas diariamente com ingredientes selecionados. Valores estimados entre <strong class="text-floresta-900">R$ 20 e R$ 40</strong>.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1: Prato Feito -->
+                <article class="bg-white rounded-2xl border border-floresta-200/80 shadow-sm hover:shadow-xl hover:border-terracota-300 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="./img/2.webp" alt="Prato Feito com carne dourada, couve refogada e ovo frito" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-floresta-950/50 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-floresta-900/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            Mais Pedido
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-floresta-900 mb-2">Prato Feito (PF)</h3>
+                        <p class="text-sm text-floresta-700 leading-relaxed mb-5">
+                            O clássico almoço brasileiro bem servido: arroz soltinho, feijão temperado na hora, salada fresca, acompanhamentos do dia e a proteína da sua escolha.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-floresta-800 mb-6 flex-grow">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Opções variadas de carnes todos os dias</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Porção generosa que mata a fome</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Ideal para o salão ou marmita</span>
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20saber%20as%20op%C3%A7%C3%B5es%20de%20Prato%20Feito%20de%20hoje." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-floresta-100 hover:bg-floresta-800 text-floresta-900 hover:text-white font-bold text-sm py-3.5 px-5 rounded-full transition-colors">
+                            Consultar Opções do Dia
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 2: Self Service (Destaque) -->
+                <article class="bg-gradient-to-b from-white to-terracota-50/60 rounded-2xl border-2 border-terracota-500 shadow-md hover:shadow-xl transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="./img/4.webp" alt="Buffet Self Service com feijão na panela de barro, carnes grelhadas e saladas" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-floresta-950/50 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-terracota-500 text-white text-xs font-bold px-3 py-1 rounded-full shadow">
+                            Liberdade Total
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-floresta-900 mb-2">Self Service</h3>
+                        <p class="text-sm text-floresta-700 leading-relaxed mb-5">
+                            Monte o prato exatamente do seu jeito! Buffet variado com pratos quentes no fogão, guarnições caseiras, legumes, saladas frescas e carnes suculentas.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-floresta-800 mb-6 flex-grow">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Variedade diária de pratos quentes</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Comida sempre reposicionada e quentinha</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Ambiente familiar, limpo e acolhedor</span>
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20saber%20o%20que%20tem%20no%20Self%20Service%20hoje." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-gradient-to-r from-terracota-500 to-terracota-600 hover:from-terracota-600 hover:to-terracota-700 text-white font-bold text-sm py-3.5 px-5 rounded-full shadow-md transition-all">
+                            Ver Cardápio no WhatsApp
+                        </a>
+                    </div>
+                </article>
+
+                <!-- Card 3: Marmitex & Pedidos -->
+                <article class="bg-white rounded-2xl border border-floresta-200/80 shadow-sm hover:shadow-xl hover:border-terracota-300 transition-all duration-300 flex flex-col overflow-hidden group">
+                    <div class="relative h-48 overflow-hidden">
+                        <img src="./img/3.webp" alt="Marmitex com frango assado, macarrão, farofa e legumes" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-gradient-to-t from-floresta-950/50 via-transparent to-transparent"></div>
+                        <span class="absolute top-3 right-3 bg-floresta-900/90 backdrop-blur-sm text-white text-xs font-semibold px-3 py-1 rounded-full">
+                            Para seu Trabalho
+                        </span>
+                    </div>
+                    <div class="p-6 flex flex-col flex-grow">
+                        <h3 class="font-serif text-xl font-bold text-floresta-900 mb-2">Marmitex & Pedidos</h3>
+                        <p class="text-sm text-floresta-700 leading-relaxed mb-5">
+                            Quer receber o sabor do Restaurante da Família no trabalho ou em casa? Preparamos seu pedido com todo cuidado e embalagem bem vedada.
+                        </p>
+                        <ul class="space-y-2.5 text-sm text-floresta-800 mb-6 flex-grow">
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Atendimento rápido pelo WhatsApp</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Peça cedo para garantir entrega pontual</span>
+                            </li>
+                            <li class="flex items-start gap-2.5">
+                                <span class="text-terracota-500 font-bold">✓</span>
+                                <span>Retirada rápida no balcão sem filas</span>
+                            </li>
+                        </ul>
+                        <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido%20de%20marmitex." target="_blank" rel="noopener noreferrer" class="w-full text-center bg-floresta-100 hover:bg-floresta-800 text-floresta-900 hover:text-white font-bold text-sm py-3.5 px-5 rounded-full transition-colors">
+                            Fazer Pedido Agora
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Depoimentos Reais (Google Maps) -->
+    <section id="avaliacoes" class="py-20 lg:py-24 bg-floresta-100/80 border-y border-floresta-200/70">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center max-w-2xl mx-auto mb-14">
+                <span class="inline-block bg-terracota-100 text-terracota-700 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                    Avaliações Reais
+                </span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-floresta-900 mb-5">
+                    Quem prova, recomenda e pede sempre
+                </h2>
+                <div class="inline-flex items-center gap-4 bg-white px-6 py-3.5 rounded-2xl border border-floresta-200 shadow-sm">
+                    <div class="font-serif text-3xl font-bold text-floresta-900 leading-none">
+                        4,6<span class="text-base font-sans text-floresta-500">/5</span>
+                    </div>
+                    <div class="text-left">
+                        <div class="text-terracota-500 tracking-widest text-sm" aria-hidden="true">★★★★★</div>
+                        <p class="text-xs sm:text-sm text-floresta-700">
+                            Baseado em <strong class="text-floresta-950">73 avaliações</strong> no Google Maps
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Espaçamento amplo entre os cards de avaliação -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 lg:gap-10 mb-14">
+                <!-- Avaliação 1 -->
+                <article class="bg-white rounded-2xl p-7 lg:p-8 border border-floresta-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-full bg-floresta-800 text-white font-bold flex items-center justify-center text-base shrink-0">
+                                V
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-floresta-950 text-sm sm:text-base leading-tight">victória vaz</h3>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-terracota-500 text-xs tracking-wider" aria-hidden="true">★★★★★</span>
+                                    <span class="text-xs font-bold text-floresta-600">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <blockquote class="text-sm text-floresta-800 leading-relaxed italic">
+                            “eu amo a comida desse lugar, peço quase todo dia no meu trabalho, as pessoas em volta elogiam até o cheiro e sempre me perguntam de onde eu pego, sempre que podem eles compram também e sempre ouço muitos elogios a cozinheira está de parabéns, comida MARAVILHOSA!!!!”
+                        </blockquote>
+                    </div>
+                </article>
+
+                <!-- Avaliação 2 -->
+                <article class="bg-white rounded-2xl p-7 lg:p-8 border border-floresta-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-full bg-terracota-600 text-white font-bold flex items-center justify-center text-base shrink-0">
+                                a
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-floresta-950 text-sm sm:text-base leading-tight">ana silva</h3>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-terracota-500 text-xs tracking-wider" aria-hidden="true">★★★★★</span>
+                                    <span class="text-xs font-bold text-floresta-600">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <blockquote class="text-sm text-floresta-800 leading-relaxed italic">
+                            “comida maravilhosa!! trabalho longe do local mas sempre que posso peço lá, indico para todo mundo e todos AMAM, sempre ouço elogios...comida muito saborosa!!! a entrega deixa um pouco a desejar, pela demora mas a cozinheira está de parabéns 👏”
+                        </blockquote>
+                    </div>
+                </article>
+
+                <!-- Avaliação 3 -->
+                <article class="bg-white rounded-2xl p-7 lg:p-8 border border-floresta-200/90 shadow-sm flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3.5 mb-5">
+                            <div class="w-11 h-11 rounded-full bg-floresta-700 text-white font-bold flex items-center justify-center text-base shrink-0">
+                                N
+                            </div>
+                            <div>
+                                <h3 class="font-bold text-floresta-950 text-sm sm:text-base leading-tight">Nilton Amantino</h3>
+                                <div class="flex items-center gap-1.5 mt-0.5">
+                                    <span class="text-terracota-500 text-xs tracking-wider" aria-hidden="true">★★★★★</span>
+                                    <span class="text-xs font-bold text-floresta-600">5.0</span>
+                                </div>
+                            </div>
+                        </div>
+                        <blockquote class="text-sm text-floresta-800 leading-relaxed italic">
+                            “Simplesmente incrível, comida feita com muito amor e carinho, o melhor de todos 😄 obs: nunca parem de cozinhar.”
+                        </blockquote>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Banner de Conversão Intermediário -->
+            <div class="bg-gradient-to-r from-floresta-900 via-floresta-800 to-floresta-900 rounded-3xl p-8 sm:p-10 text-white flex flex-col lg:flex-row items-center justify-between gap-6 shadow-xl border border-floresta-700/60">
+                <div class="text-center lg:text-left">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold mb-2">Bateu aquela fome de comida caseira de verdade?</h3>
+                    <p class="text-floresta-200 text-sm sm:text-base">Chame agora no WhatsApp e garanta seu almoço quentinho hoje!</p>
+                </div>
+                <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Vi%20as%20avalia%C3%A7%C3%B5es%20no%20site%20e%20quero%20fazer%20meu%20pedido!" target="_blank" rel="noopener noreferrer" class="w-full sm:w-auto shrink-0 inline-flex items-center justify-center gap-3 bg-gradient-to-r from-terracota-500 to-terracota-600 hover:from-terracota-600 hover:to-terracota-700 text-white font-bold px-8 py-4 rounded-full shadow-lg transition-all hover:-translate-y-0.5">
+                    <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.988L2 22l5.203-1.365a9.927 9.927 0 0 0 4.828 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.434 1.325-1.984 1.408-.506.076-1.146.108-1.85-.115-.427-.136-.974-.318-1.675-.621-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.593-1.198-3.039 0-1.446.758-2.157 1.027-2.451.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.833 2.034.906 2.181.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.637 2.037 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/></svg>
+                    <span>Chamar no WhatsApp</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Localização e Horários (Limpa, sem blocos vazios) -->
+    <section id="localizacao" class="py-20 lg:py-24 bg-floresta-50">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-stretch">
+                <div class="lg:col-span-5 flex flex-col justify-center">
+                    <div>
+                        <span class="inline-block bg-terracota-100 text-terracota-700 font-bold text-xs uppercase tracking-widest px-4 py-1.5 rounded-full mb-3">
+                            Onde Estamos
+                        </span>
+                        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-floresta-900 mb-4 leading-tight">
+                            Venha nos visitar ou peça sem sair de casa
+                        </h2>
+                        <p class="text-floresta-700 text-sm sm:text-base mb-8">
+                            Estamos localizados em ponto de fácil acesso em Brigadeiro Tobias, Sorocaba. Esperamos você e sua família!
+                        </p>
+                    </div>
+
+                    <div class="space-y-5 mb-8">
+                        <div class="pl-4 border-l-4 border-terracota-500">
+                            <h3 class="font-bold text-floresta-900 text-base">Endereço</h3>
+                            <p class="text-sm text-floresta-700 mt-0.5">Av. Bandeirantes, 4090 – Brigadeiro Tobias, Sorocaba – SP</p>
+                        </div>
+
+                        <div class="pl-4 border-l-4 border-terracota-500">
+                            <h3 class="font-bold text-floresta-900 text-base">Horário de Funcionamento</h3>
+                            <p class="text-sm text-floresta-700 mt-0.5">
+                                <strong class="text-floresta-900">Segunda a sexta:</strong> das 8h às 14h<br>
+                                <strong class="text-floresta-900">Sábado:</strong> das 8h às 14h30
+                            </p>
+                        </div>
+
+                        <div class="pl-4 border-l-4 border-terracota-500">
+                            <h3 class="font-bold text-floresta-900 text-base">Telefone / WhatsApp</h3>
+                            <p class="text-sm mt-0.5">
+                                <a href="https://wa.me/5515998071186" target="_blank" rel="noopener noreferrer" class="text-terracota-600 hover:text-terracota-700 font-bold underline underline-offset-2">
+                                    (15) 99807-1186
+                                </a>
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3.5">
+                        <a href="https://www.google.com/maps/search/?api=1&query=Av.+Bandeirantes,+4090+-+Brigadeiro+Tobias,+Sorocaba+-+SP" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-floresta-800 hover:bg-floresta-900 text-white font-bold text-sm px-6 py-3.5 rounded-full transition-colors">
+                            Abrir no Google Maps
+                        </a>
+                        <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center bg-terracota-500 hover:bg-terracota-600 text-white font-bold text-sm px-6 py-3.5 rounded-full shadow transition-colors">
+                            Pedir pelo WhatsApp
+                        </a>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 min-h-[360px] rounded-2xl overflow-hidden shadow-lg border border-floresta-200">
+                    <iframe 
+                        title="Mapa de localização do Restaurante da Família"
+                        src="https://maps.google.com/maps?q=Av.%20Bandeirantes,%204090%20-%20Brigadeiro%20Tobias,%20Sorocaba%20-%20SP&t=&z=16&ie=UTF8&iwloc=&output=embed" 
+                        width="100%" 
+                        height="100%" 
+                        style="border:0;" 
+                        allowfullscreen="" 
+                        loading="lazy" 
+                        referrerpolicy="no-referrer-when-downgrade">
+                    </iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé Compacto e Elegante -->
+    <footer class="bg-floresta-950 text-floresta-200 border-t border-floresta-800">
+        <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="text-center md:text-left">
+                <a href="#inicio" class="inline-flex items-center gap-2.5">
+                    <svg class="w-6 h-6" viewBox="0 0 120 110" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                        <defs>
+                            <mask id="cutlery-mask-footer">
+                                <rect width="120" height="110" fill="white"/>
+                                <g transform="translate(60, 56) rotate(-45)">
+                                    <path d="M-3 -38 C3 -38 7 -22 7 -4 L3 2 L3 42 C3 44 -3 44 -3 42 Z" fill="black"/>
+                                </g>
+                                <g transform="translate(60, 56) rotate(45)">
+                                    <rect x="-8" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                    <rect x="-3.5" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                    <rect x="1" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                    <rect x="5.5" y="-38" width="2.6" height="19" rx="1.3" fill="black"/>
+                                    <path d="M-8 -21 L8 -21 L8 -16 C8 -11 3 -9 3 -6 L3 42 C3 44 -3 44 -3 42 L-3 -6 C-3 -9 -8 -11 -8 -16 Z" fill="black"/>
+                                </g>
+                            </mask>
+                        </defs>
+                        <path d="M60 102 C60 102 8 69 8 34 C8 16 22 4 38 4 C48 4 56 10 60 18 C64 10 72 4 82 4 C98 4 112 16 112 34 C112 69 60 102 60 102 Z" fill="#E86A24" mask="url(#cutlery-mask-footer)"/>
+                    </svg>
+                    <span class="font-brand text-white text-base tracking-wider font-bold">
+                        RESTAURANTE DA <span class="text-terracota-500">FAMÍLIA</span>
+                    </span>
+                </a>
+                <p class="text-xs text-floresta-300 mt-2">Comida caseira feita com amor e carinho em Brigadeiro Tobias, Sorocaba – SP.</p>
+            </div>
+
+            <div class="text-center md:text-right text-xs sm:text-sm space-y-1 text-floresta-200">
+                <p>Av. Bandeirantes, 4090 – Brigadeiro Tobias, Sorocaba – SP</p>
+                <p>Seg a Sex: 8h às 14h | Sáb: 8h às 14h30 • WhatsApp: <a href="https://wa.me/5515998071186" target="_blank" rel="noopener noreferrer" class="text-terracota-400 hover:underline font-semibold">(15) 99807-1186</a></p>
+            </div>
+        </div>
+        <div class="border-t border-floresta-900 py-3.5 text-center text-xs text-floresta-400">
+            &copy; 2026 Restaurante da Família. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp (Apenas ícone circular centralizado) -->
+    <a href="https://wa.me/5515998071186?text=Ol%C3%A1!%20Gostaria%20de%20ver%20o%20card%C3%A1pio%20de%20hoje%20e%20fazer%20um%20pedido." target="_blank" rel="noopener noreferrer" aria-label="Fazer pedido pelo WhatsApp" title="Pedir pelo WhatsApp" class="fixed bottom-6 right-6 z-50 w-14 h-14 rounded-full bg-[#25D366] hover:bg-[#1EBE5D] text-white flex items-center justify-center shadow-lg shadow-black/25 transition-transform duration-300 hover:scale-110">
+        <svg class="w-8 h-8 block" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12.031 2c-5.516 0-9.969 4.453-9.969 9.969 0 1.758.459 3.473 1.331 4.988L2 22l5.203-1.365a9.927 9.927 0 0 0 4.828 1.25h.004c5.515 0 9.969-4.453 9.969-9.969 0-2.663-1.037-5.167-2.92-7.05A9.903 9.903 0 0 0 12.031 2zm5.822 14.129c-.246.693-1.434 1.325-1.984 1.408-.506.076-1.146.108-1.85-.115-.427-.136-.974-.318-1.675-.621-2.946-1.272-4.87-4.238-5.017-4.434-.147-.196-1.198-1.593-1.198-3.039 0-1.446.758-2.157 1.027-2.451.269-.294.588-.368.784-.368.196 0 .392.002.563.01.181.009.423-.069.662.505.246.588.833 2.034.906 2.181.074.147.123.319.025.515-.098.196-.147.319-.294.49-.147.172-.309.383-.441.515-.147.147-.3.306-.129.6.172.294.762 1.257 1.637 2.037 1.125 1.003 2.073 1.314 2.367 1.461.294.147.466.123.637-.074.172-.196.735-.858.931-1.152.196-.294.392-.245.662-.147.269.098 1.715.809 2.009.956.294.147.49.221.563.343.074.123.074.711-.172 1.404z"/>
+        </svg>
+    </a>
+
+</body>
+</html>
